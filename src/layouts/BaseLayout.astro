@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title?: string;
@@ -26,6 +27,23 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
+    <!-- Pre-paint theme sync. Runs synchronously BEFORE any styles or paint
+         to avoid FOUC for users who chose dark mode on a previous visit. -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('bf-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+          // No stored preference → :root inherits from prefers-color-scheme
+          // via the @media block in global.css. Nothing to do.
+        } catch (_) {
+          /* localStorage blocked; fall back to prefers-color-scheme */
+        }
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -47,14 +65,22 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site).toString()} />
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#F4F1EA" />
+    <!-- Theme — browser chrome color flips with the active palette -->
+    <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110D" media="(prefers-color-scheme: dark)" />
 
-    <!-- Fonts: editorial serif + neutral sans + mono -->
+    <!-- Fonts: editorial serif + neutral sans + mono.
+         Bodoni preloaded so smallcaps don't silently degrade to Playfair on slow networks.
+         Inter trimmed to 400/700 only (500/600 weren't being used). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&display=swap"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
       rel="stylesheet"
     />
 
@@ -75,6 +101,7 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
   </head>
   <body class="min-h-screen antialiased">
     <slot />
+    <ThemeToggle />
 
     <script>
       // Lightweight reveal-on-scroll observer (no JS framework)

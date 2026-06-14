@@ -18,7 +18,7 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
     {
       reproduced && (
         <span class="inline-flex items-center gap-1.5 smallcaps text-paper-muted">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
           Reproduced
         </span>
       )
@@ -34,22 +34,22 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
   </h2>
 
   {byline && (
-    <p class="mt-3 text-sm font-mono text-paper-muted">{byline}</p>
+    <p class="mt-3 text-sm text-paper-muted">{byline}</p>
   )}
 
-  <!-- Meta strip — surface the numbers BEFORE prose so skimmers see them above the fold -->
+  <!-- Meta strip — surface numbers BEFORE prose so skimmers see them above the fold -->
   {
     (cost || timeCost) && (
-      <dl class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-paper-muted">
+      <dl class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono tabular-nums text-paper-muted">
         {timeCost && (
           <div class="inline-flex items-center gap-2">
-            <dt class="smallcaps text-paper-dark">Time</dt>
+            <dt class="smallcaps text-paper-muted">Time</dt>
             <dd>{timeCost}</dd>
           </div>
         )}
         {cost && (
           <div class="inline-flex items-center gap-2">
-            <dt class="smallcaps text-paper-dark">Cost</dt>
+            <dt class="smallcaps text-paper-muted">Cost</dt>
             <dd>{cost}</dd>
           </div>
         )}
@@ -59,10 +59,12 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
 
   <div class="rule mt-5 mb-6"></div>
 
-  <!-- Body slot — base size on mobile, larger on tablet+.
-       Drop cap applies via the global .dropcap class on the FIRST <p> (page sets it). -->
-  <div class="story-body text-paper-ink leading-relaxed text-base sm:text-lg space-y-4 sm:space-y-5"
-       data-is-lead={isLead}>
+  <!-- Body slot — soft tier (paper-soft), base on mobile / lg on desktop.
+       Drop cap is rendered by the scoped style block below for the lead's first <p>. -->
+  <div
+    class="story-body text-paper-soft leading-relaxed text-base sm:text-lg space-y-4 sm:space-y-5"
+    data-is-lead={isLead}
+  >
     <slot />
   </div>
 
@@ -77,7 +79,7 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
               line-height: 0.85;
               float: left;
               padding: 0.05em 0.12em 0 0;
-              color: var(--ink);
+              color: rgb(var(--paper-ink));
             }
           }`}
       </style>

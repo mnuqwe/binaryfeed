@@ -2,14 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ----- Editorial base ----- */
+/*
+ * Editorial color system.
+ * Tokens are stored as space-separated RGB channels so Tailwind's `<alpha-value>`
+ * syntax can compose them (e.g. `text-paper-ink/80`).
+ *
+ * Light mode lives in :root.
+ * Dark mode is activated by [data-theme="dark"] on <html>, which is set either
+ * by a manual toggle (persisted in localStorage) or — on first visit — by the
+ * `prefers-color-scheme` media query block at the bottom of this file.
+ */
 :root {
   color-scheme: light;
-  --paper: #f4f1ea;
-  --ink: #1a1a1a;
-  --rule: #1a1a1a;
-  --accent: #00d26a;
-  --accent-ink: #003d1f;
+
+  /* Light palette */
+  --paper:        244 241 234;   /* #F4F1EA — aged-paper background */
+  --paper-dark:    10  10  10;   /* #0A0A0A — masthead / H1 / drop cap only */
+  --paper-ink:     26  26  26;   /* #1A1A1A — body ink */
+  --paper-soft:    46  46  42;   /* #2E2E2A — dek / italic intermediate */
+  --paper-muted:   90  90  90;   /* #5A5A5A — captions, metadata */
+  --paper-rule:    26  26  26;   /* #1A1A1A — editorial rules */
+  --paper-edge:  216 210 196;    /* #D8D2C4 — tonal borders */
+
+  /* Accents */
+  --accent:         0  61  31;   /* #003D1F — default brand (forest green) */
+  --accent-ink:     0  61  31;   /* #003D1F — links / kickers (same forest) */
+  --accent-bright:  0 210 106;   /* #00D26A — VERIFIED-BUILD stamp only (~12 px of surface) */
+
+  /* Paper-grain — tuned to the paper background */
+  --grain-color: 0 0 0;
+  --grain-alpha: 0.018;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark palette — mirror editorial restraint, do not invert */
+  --paper:        20  17  13;    /* #14110D — warm near-black, NOT #000000 */
+  --paper-dark:  244 241 234;    /* #F4F1EA — headlines / masthead reuse the light paper */
+  --paper-ink:   232 228 218;    /* #E8E4DA — body */
+  --paper-soft:  208 204 194;    /* #D0CCC2 — dek / italic */
+  --paper-muted: 138 132 120;    /* #8A8478 — metadata, AA-passing */
+  --paper-rule:  232 228 218;    /* tonal continuity with body */
+  --paper-edge:   42  37  32;    /* #2A2520 */
+
+  /* Accents */
+  --accent:        77 232 154;   /* #4DE89A — lightened forest, AA on dark */
+  --accent-ink:    77 232 154;   /* same — links/kickers */
+  --accent-bright: 0 210 106;    /* #00D26A unchanged; pops harder on dark — keep */
+
+  /* Grain — lighter on dark so the texture survives */
+  --grain-color: 255 255 255;
+  --grain-alpha: 0.03;
 }
 
 html {
@@ -20,18 +64,17 @@ html {
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: rgb(var(--paper));
+  color: rgb(var(--paper-ink));
   font-family: theme('fontFamily.sans');
-  /* Subtle paper grain — pure CSS, no image needed */
   background-image:
-    radial-gradient(circle at 20% 10%, rgba(0, 0, 0, 0.018) 1px, transparent 1px),
-    radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.018) 1px, transparent 1px);
+    radial-gradient(circle at 20% 10%, rgb(var(--grain-color) / var(--grain-alpha)) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgb(var(--grain-color) / var(--grain-alpha)) 1px, transparent 1px);
   background-size: 7px 7px, 11px 11px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ----- Drop cap on hero leads (newspaper convention) -----
-   Size scales down slightly on mobile so it doesn't dominate a 360px column. */
+/* ----- Drop cap on hero leads (newspaper convention) ----- */
 .dropcap::first-letter {
   font-family: theme('fontFamily.serif');
   font-weight: 900;
@@ -39,7 +82,7 @@ body {
   line-height: 0.85;
   float: left;
   padding: 0.05em 0.12em 0 0;
-  color: var(--ink);
+  color: rgb(var(--paper-ink));
 }
 @media (min-width: 640px) {
   .dropcap::first-letter {
@@ -49,17 +92,16 @@ body {
 
 /* ----- Editorial rules ----- */
 .rule {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid rgb(var(--paper-rule));
 }
 .rule-thick {
-  border-top: 4px double var(--rule);
+  border-top: 4px double rgb(var(--paper-rule));
 }
 .rule-fine {
-  border-top: 1px solid var(--rule);
-  opacity: 0.45;
+  border-top: 1px solid rgb(var(--paper-rule) / 0.45);
 }
 
-/* ----- Smallcaps utility — sized for 12.8px floor (a11y readability) ----- */
+/* ----- Smallcaps utility — sized for 12.8px floor ----- */
 .smallcaps {
   font-family: theme('fontFamily.display');
   text-transform: uppercase;
@@ -67,6 +109,11 @@ body {
   font-weight: 700;
   font-size: 0.8rem;
   line-height: 1.1;
+}
+
+/* ----- Inline code: tracking parity with surrounding sans body ----- */
+code {
+  letter-spacing: 0.5px;
 }
 
 /* ----- Screen-reader-only utility ----- */
@@ -84,7 +131,7 @@ body {
 
 /* ----- Column rules between editorial columns ----- */
 .column-divide {
-  column-rule: 1px solid var(--rule);
+  column-rule: 1px solid rgb(var(--paper-rule));
   column-rule-style: solid;
 }
 
@@ -108,15 +155,15 @@ body {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ----- Selection ----- */
+/* ----- Selection — forest green, AAA contrast ----- */
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: rgb(var(--accent-ink));
+  color: rgb(var(--paper));
 }
 
 /* ----- Print fidelity ----- */
 @media print {
-  body { background: white; }
+  body { background: white; color: black; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 
@@ -131,5 +178,32 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * System dark-mode default.
+ * Only applies when the user has not explicitly chosen a theme via the toggle.
+ * The toggle script at BaseLayout.astro sets [data-theme] on <html> *before*
+ * paint, which takes precedence over this media query.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --paper:        20  17  13;
+    --paper-dark:  244 241 234;
+    --paper-ink:   232 228 218;
+    --paper-soft:  208 204 194;
+    --paper-muted: 138 132 120;
+    --paper-rule:  232 228 218;
+    --paper-edge:   42  37  32;
+
+    --accent:        77 232 154;
+    --accent-ink:    77 232 154;
+    --accent-bright: 0 210 106;
+
+    --grain-color: 255 255 255;
+    --grain-alpha: 0.03;
   }
 }

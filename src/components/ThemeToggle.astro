@@ -1,0 +1,74 @@
+---
+// Floating theme toggle — bottom-right, unobtrusive.
+// Uses two SVGs and toggles via document data-theme. State persists in localStorage.
+// The pre-paint inline script in BaseLayout handles initial sync to avoid FOUC.
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-10 h-10 rounded-full border border-paper-rule/30 bg-paper text-paper-ink shadow-paper hover:bg-paper-edge focus:outline-none focus:ring-2 focus:ring-accent transition-colors print:hidden"
+  aria-label="Toggle dark mode"
+  data-theme-toggle
+>
+  <!-- Sun (shown in dark mode) -->
+  <svg
+    class="theme-icon theme-icon-sun w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+  <!-- Moon (shown in light mode) -->
+  <svg
+    class="theme-icon theme-icon-moon w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+</button>
+
+<style is:global>
+  /* Show only the icon that represents the OPPOSITE of the current theme. */
+  .theme-icon-sun { display: none; }
+  .theme-icon-moon { display: block; }
+  [data-theme='dark'] .theme-icon-sun { display: block; }
+  [data-theme='dark'] .theme-icon-moon { display: none; }
+</style>
+
+<script>
+  // Toggle handler — invoked on every page-load (incl. View Transitions).
+  const initThemeToggle = () => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    if (!btn) return;
+    if ((btn as any).__bf_themeBound) return;
+    (btn as any).__bf_themeBound = true;
+
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('bf-theme', next);
+      } catch {
+        /* localStorage may be disabled (private browsing); fail silently */
+      }
+    });
+  };
+  document.addEventListener('astro:page-load', initThemeToggle);
+</script>

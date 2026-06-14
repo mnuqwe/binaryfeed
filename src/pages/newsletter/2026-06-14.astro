@@ -68,19 +68,19 @@ const alsoItems = [
       <!-- TL;DR — answers "what should I do?" before any prose -->
       <ul class="not-prose mb-6 grid gap-2 text-base sm:text-[17px]">
         <li class="flex gap-3">
-          <span class="smallcaps text-paper-dark min-w-[60px]">Tools</span>
+          <span class="smallcaps text-paper-muted min-w-[60px]">Tools</span>
           <span>Granola (free) + Claude API (~$0.04 / run) + Linear</span>
         </li>
         <li class="flex gap-3">
-          <span class="smallcaps text-paper-dark min-w-[60px]">Setup</span>
+          <span class="smallcaps text-paper-muted min-w-[60px]">Setup</span>
           <span>12 minutes on a clean Mac. No paid tiers required.</span>
         </li>
         <li class="flex gap-3">
-          <span class="smallcaps text-paper-dark min-w-[60px]">Output</span>
+          <span class="smallcaps text-paper-muted min-w-[60px]">Output</span>
           <span>Filed Linear issue with title, owner, estimate, and acceptance criteria. No edits.</span>
         </li>
         <li class="flex gap-3">
-          <span class="smallcaps text-paper-dark min-w-[60px]">Move</span>
+          <span class="smallcaps text-paper-muted min-w-[60px]">Move</span>
           <span>The prompt is allowed to return <code class="font-mono text-sm">NO_ISSUE</code>. That's why it works.</span>
         </li>
       </ul>
@@ -124,15 +124,15 @@ ${'<paste meeting transcript here>'}`}
       <dl class="not-prose my-6 grid grid-cols-3 gap-3 sm:gap-6 border-y border-paper-rule/30 py-4 text-center">
         <div>
           <dt class="smallcaps text-paper-muted mb-1">First run</dt>
-          <dd class="font-serif text-2xl text-paper-dark">$0.04</dd>
+          <dd class="font-mono tabular-nums text-2xl text-paper-ink">$0.04</dd>
         </div>
         <div>
           <dt class="smallcaps text-paper-muted mb-1">47-min review</dt>
-          <dd class="font-serif text-2xl text-paper-dark">$0.09</dd>
+          <dd class="font-mono tabular-nums text-2xl text-paper-ink">$0.09</dd>
         </div>
         <div>
           <dt class="smallcaps text-paper-muted mb-1">Edits required</dt>
-          <dd class="font-serif text-2xl text-paper-dark">0</dd>
+          <dd class="font-mono tabular-nums text-2xl text-paper-ink">0</dd>
         </div>
       </dl>
 
@@ -170,22 +170,22 @@ ${'<paste meeting transcript here>'}`}
         <li class="flex gap-4">
           <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">1.</span>
           <div>
-            <h3 class="font-serif text-xl text-paper-dark mb-1">Allow <code class="font-mono text-base">NO_ISSUE</code> as an output.</h3>
-            <p class="text-paper-ink/90">Six issues from ten meetings is honest. Forcing ten teaches the model to invent decisions that weren't made.</p>
+            <h3 class="font-serif text-xl text-paper-ink mb-1">Allow <code class="font-mono text-sm">NO_ISSUE</code> as an output.</h3>
+            <p class="text-paper-soft">Six issues from ten meetings is honest. Forcing ten teaches the model to invent decisions that weren't made.</p>
           </div>
         </li>
         <li class="flex gap-4">
           <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">2.</span>
           <div>
-            <h3 class="font-serif text-xl text-paper-dark mb-1">Log <code class="font-mono text-base">DRIFT</code> separately.</h3>
-            <p class="text-paper-ink/90">Hypothetical conversations get a one-line note instead of a fake ticket. The team's pattern is preserved; the queue stays clean.</p>
+            <h3 class="font-serif text-xl text-paper-ink mb-1">Log <code class="font-mono text-sm">DRIFT</code> separately.</h3>
+            <p class="text-paper-soft">Hypothetical conversations get a one-line note instead of a fake ticket. The team's pattern is preserved; the queue stays clean.</p>
           </div>
         </li>
         <li class="flex gap-4">
           <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">3.</span>
           <div>
-            <h3 class="font-serif text-xl text-paper-dark mb-1">Forbid "we discussed" filler.</h3>
-            <p class="text-paper-ink/90">One explicit rule eliminates the most common bad-summary tic. The output becomes a Linear issue, not an essay.</p>
+            <h3 class="font-serif text-xl text-paper-ink mb-1">Forbid "we discussed" filler.</h3>
+            <p class="text-paper-soft">One explicit rule eliminates the most common bad-summary tic. The output becomes a Linear issue, not an essay.</p>
           </div>
         </li>
       </ol>

@@ -20,12 +20,16 @@
       action="/api/subscribe"
       class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
     >
+      <label for="home-subscribe-email" class="sr-only">Email address</label>
       <input
+        id="home-subscribe-email"
         type="email"
         name="email"
         required
+        autocomplete="email"
+        inputmode="email"
         placeholder="you@yourdomain.com"
-        class="flex-1 bg-transparent border border-paper/40 px-4 py-3 font-mono text-paper placeholder:text-paper/40 focus:outline-none focus:border-accent transition-colors"
+        class="flex-1 bg-transparent border border-paper/40 px-4 py-3 text-paper placeholder:text-paper/50 focus:outline-none focus:border-accent transition-colors"
       />
       <button
         type="submit"
@@ -35,7 +39,7 @@
       </button>
     </form>
 
-    <p class="mt-6 text-xs font-mono text-paper/50">
+    <p class="mt-6 text-xs text-paper/60">
       Free, weekday-only, no daily spam. Unsubscribe with one click.
     </p>
   </div>
