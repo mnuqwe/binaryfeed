@@ -1,0 +1,56 @@
+---
+interface Props {
+  label?: string;
+  prompt: string;
+}
+const { label = 'The prompt', prompt } = Astro.props;
+---
+
+<div
+  class="my-7 border border-paper-rule/40 bg-paper-dark text-paper relative group"
+  data-reveal
+>
+  <!-- Header bar -->
+  <div class="flex items-center justify-between px-4 py-2.5 border-b border-paper/15">
+    <span class="smallcaps text-accent text-[10px]">{label}</span>
+    <button
+      type="button"
+      class="copy-btn smallcaps text-[10px] text-paper/70 hover:text-accent transition-colors flex items-center gap-1.5"
+      data-prompt={prompt}
+      aria-label="Copy prompt"
+    >
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span class="copy-label">Copy</span>
+    </button>
+  </div>
+
+  <!-- Prompt body -->
+  <pre
+    class="font-mono text-sm leading-relaxed p-5 whitespace-pre-wrap break-words overflow-x-auto"
+  ><code>{prompt}</code></pre>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const prompt = btn.dataset.prompt ?? '';
+        try {
+          await navigator.clipboard.writeText(prompt);
+          const label = btn.querySelector<HTMLElement>('.copy-label');
+          if (label) {
+            const original = label.textContent;
+            label.textContent = 'Copied';
+            btn.classList.add('text-accent');
+            setTimeout(() => {
+              label.textContent = original;
+              btn.classList.remove('text-accent');
+            }, 1400);
+          }
+        } catch {
+          // clipboard unavailable; fail silently
+        }
+      });
+    });
+  });
+</script>

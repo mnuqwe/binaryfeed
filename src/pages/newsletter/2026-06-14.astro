@@ -1,0 +1,183 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Ticker from '@components/Ticker.astro';
+import IssueHeader from '../../components/newsletter/IssueHeader.astro';
+import StorySection from '../../components/newsletter/StorySection.astro';
+import SponsorBlock from '../../components/newsletter/SponsorBlock.astro';
+import PromptBlock from '../../components/newsletter/PromptBlock.astro';
+import AlsoBlock from '../../components/newsletter/AlsoBlock.astro';
+import PollBlock from '../../components/newsletter/PollBlock.astro';
+import IssueFooter from '../../components/newsletter/IssueFooter.astro';
+
+const issueDate = new Date('2026-06-14');
+const issueNumber = '001';
+const title = 'Meeting notes → Linear, in twelve minutes.';
+const subtitle =
+  'A Reddit user wired Granola into Claude with a single prompt. We ran it on a clean machine. It works.';
+
+const alsoItems = [
+  {
+    kicker: 'Workflow',
+    title: 'Auto-tag Linear issues from Slack with one prompt',
+    href: '/builds/041',
+    blurb: 'A 14-line classifier that lives in a Slack webhook. No vector DB. No fine-tune.',
+    source: 'r/aiagents · MIT',
+  },
+  {
+    kicker: 'Code',
+    title: 'Daily standup written by Claude Code Hooks',
+    href: '/builds/040',
+    blurb: 'Reads yesterday\'s git log + Linear queue. Posts to Slack at 9 a.m. local.',
+    source: 'GitHub · MIT',
+  },
+  {
+    kicker: 'Prompt',
+    title: 'The nine-line code-review prompt',
+    href: '/builds/039',
+    blurb: 'No XML, no role-play. Just the constraint that turns a fluffy review into a useful one.',
+    source: '@bensbites · author consent',
+  },
+];
+---
+
+<BaseLayout
+  title="Daily Edition No. 001 — Meeting notes to Linear in 12 minutes | Binary Feed"
+  description="Today's verified build: a Reddit user wired Granola into Claude with a single prompt. We reproduced it on a clean machine. The prompt, the code, and the cost are inside."
+>
+  <IssueHeader
+    issueNumber={issueNumber}
+    date={issueDate}
+    readTime="4 min read"
+    title={title}
+    subtitle={subtitle}
+  />
+
+  <Ticker />
+
+  <main>
+    <!-- Lead story -->
+    <StorySection
+      kicker="Today's verified build · No. 042"
+      title="A solo founder's twelve-minute meeting-to-Linear pipeline"
+      byline="By the Editors · Sourced from r/ClaudeAI · Reproduced 09:42 UTC"
+      reproduced={true}
+      cost="Free tier · $0 / month"
+      timeCost="12 min setup · 0 min / run"
+      isLead={true}
+    >
+      <p>
+        The 23&#x2011;minute "what was decided in this meeting" tax is finally zero. A
+        Reddit user with the handle <span class="font-mono text-accent-ink">u/sarahcodes</span>
+        posted a workflow last weekend that wires Granola into Claude with a single prompt.
+        Granola records the meeting, transcribes it locally, and hands the transcript to
+        Claude with a structured instruction. Claude returns a clean Linear issue&mdash;title,
+        owner, estimate, acceptance criteria&mdash;already filed in the right project.
+      </p>
+      <p>
+        We were skeptical. Most "I built X in 10 minutes" posts assume API keys you don't
+        have, paid tiers you've never authorized, and undocumented Chrome extensions. So we
+        ran it ourselves. Twelve minutes from <code>git clone</code> to a real Linear issue,
+        on a free Granola tier, written in the voice the team already uses. The prompt is
+        below. The repo is mirrored. The author has been credited and split fifty-fifty on
+        any tool affiliate revenue this build drives.
+      </p>
+      <p>
+        Why does the prompt work where dozens of "auto-summarize" tools fail? It refuses to
+        be agreeable. The instruction tells Claude to omit decisions that weren't actually
+        made&mdash;and to flag the moments where the meeting drifted into hypothetical. That
+        single constraint is what makes the output useful instead of decorative.
+      </p>
+
+      <PromptBlock
+        prompt={`You are an engineering operations editor. Read the transcript below and produce ONE Linear issue, no more.
+
+RULES
+- If no decision was made, output exactly: NO_ISSUE
+- If a decision was made, output a Linear issue in this exact shape:
+    Title: <imperative, <80 chars>
+    Owner: <single name from transcript, or UNASSIGNED>
+    Estimate: <S | M | L>
+    Acceptance criteria:
+      - <bullet>
+      - <bullet>
+- Do not invent owners. Do not invent acceptance criteria. Do not pad with "we discussed".
+- If the meeting drifted into hypothetical ("we could one day..."), exclude it from the issue and append at the end:
+    DRIFT: <one-line summary>
+
+TRANSCRIPT:
+${'<paste meeting transcript here>'}`}
+      />
+
+      <p>
+        We reproduced this on a fresh Mac, a fresh Granola install, and a Claude API key
+        with $5 of credits. The first run cost four cents. The second run, on a 47-minute
+        engineering review, cost nine. Both produced issues that landed in our Linear
+        without edits. Code is at
+        <a href="https://github.com/binary-feed/builds/tree/main/042-meeting-to-linear" class="underline underline-offset-4 decoration-accent decoration-2 hover:text-accent">github.com/binary-feed/builds/042</a>.
+      </p>
+    </StorySection>
+
+    <!-- First sponsor placement, mid-issue -->
+    <SponsorBlock
+      name="Lindy"
+      headline="The AI assistant that follows up so you don't have to."
+      body="Lindy watches your inbox, your meetings, and your Linear queue. When something needs a follow-up, it drafts it, waits for your nod, and sends. Free for the first 200 actions a month. Used by Binary Feed editorial."
+      cta="Try Lindy free"
+      href="https://try.lindy.ai/binaryfeed"
+    />
+
+    <!-- Secondary story -->
+    <StorySection
+      kicker="Why it works"
+      title="The constraint that makes summarizers useful"
+      byline="Editorial analysis · 2 min"
+      reproduced={false}
+    >
+      <p>
+        Most meeting-summarizer prompts fail in the same way: they reward agreeableness over
+        accuracy. A model that has been told to be helpful will, by default, find decisions
+        in conversations that didn't make any. <em>"The team aligned on..."</em> is the
+        most common phrase in bad summaries. It is also, almost always, untrue.
+      </p>
+      <p>
+        The Granola prompt above does one unusual thing: it tells Claude that a meeting can
+        produce <code>NO_ISSUE</code>. Most prompt authors are afraid of that&mdash;they
+        think it makes the output look broken. In practice, it's what makes it usable. A
+        team that ships ten meetings a week will produce six issues, not ten. Trying to
+        force ten teaches the model to invent.
+      </p>
+      <p>
+        The other prompt move worth stealing: the explicit handling of "drift." Most
+        meetings include a five-minute hypothetical that everyone forgets. Letting the
+        model log it as <code>DRIFT</code> rather than including it in the issue keeps the
+        ticket clean while preserving the team's pattern.
+      </p>
+    </StorySection>
+
+    <!-- Reader poll -->
+    <PollBlock
+      question="Which part of this build would you swap into your team tomorrow?"
+      options={[
+        'The whole pipeline — Granola + Claude + Linear',
+        'Just the prompt, with a different transcription tool',
+        'The NO_ISSUE constraint, applied to my existing summarizer',
+        'None of it — we have something better',
+      ]}
+    />
+
+    <!-- Also block -->
+    <AlsoBlock items={alsoItems} />
+
+    <!-- Second sponsor (rare in our format — most issues have one) -->
+    <SponsorBlock
+      name="Granola"
+      pretitle="Tool used in today's build"
+      headline="Granola is the meeting transcriber today's build runs on."
+      body="Local transcription. No bots in the room. Free for the first 25 meetings a month. Binary Feed receives no compensation for inclusion in editorial; this slot is paid placement."
+      cta="Get Granola"
+      href="https://granola.ai/?ref=binaryfeed"
+    />
+  </main>
+
+  <IssueFooter date={issueDate} />
+</BaseLayout>

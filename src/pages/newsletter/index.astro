@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Masthead from '@components/Masthead.astro';
+import Footer from '@components/Footer.astro';
+
+// Hand-curated for now. Eventually wire to a content collection.
+const editions = [
+  {
+    no: '001',
+    date: '2026-06-14',
+    href: '/newsletter/2026-06-14',
+    title: 'Meeting notes → Linear, in twelve minutes.',
+    excerpt: 'A Reddit user wired Granola into Claude. We ran it on a clean machine.',
+  },
+];
+---
+
+<BaseLayout
+  title="Daily Editions Archive | Binary Feed"
+  description="Every weekday edition of Binary Feed — the daily newspaper for AI builders. Browse the archive."
+>
+  <Masthead />
+  <main class="mx-auto max-w-[900px] px-6 py-16">
+    <div class="mb-10" data-reveal>
+      <div class="smallcaps text-paper-muted mb-3">The Archive</div>
+      <h1 class="font-serif text-5xl sm:text-6xl text-paper-dark leading-[1.05]">
+        Daily editions.
+      </h1>
+      <p class="mt-4 text-paper-ink/85 max-w-xl">
+        One verified AI build, every weekday. Browse every edition we've shipped.
+      </p>
+    </div>
+
+    <div class="rule-thick mb-8"></div>
+
+    <ul class="space-y-8">
+      {
+        editions.map((e) => (
+          <li data-reveal>
+            <a href={e.href} class="group block">
+              <div class="flex items-baseline justify-between mb-2">
+                <span class="smallcaps text-accent-ink">No. {e.no}</span>
+                <span class="font-mono text-xs text-paper-muted">{e.date}</span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl text-paper-dark leading-tight group-hover:underline underline-offset-4 decoration-2 decoration-accent">
+                {e.title}
+              </h2>
+              <p class="mt-2 text-paper-ink/85">{e.excerpt}</p>
+              <div class="rule-fine mt-6"></div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-16 text-center smallcaps text-paper-muted">
+      — More editions ship daily —
+    </p>
+  </main>
+  <Footer />
+</BaseLayout>

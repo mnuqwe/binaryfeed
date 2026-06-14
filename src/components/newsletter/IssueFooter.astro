@@ -1,0 +1,89 @@
+---
+interface Props {
+  prevHref?: string;
+  nextHref?: string;
+  date: Date;
+}
+const { prevHref, nextHref, date } = Astro.props;
+const dateStr = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<footer class="mt-12 border-t-4 border-double border-paper-rule">
+  <!-- Forwarded-by-a-friend prompt -->
+  <div class="mx-auto max-w-[760px] px-6 py-12 text-center" data-reveal>
+    <div class="smallcaps text-paper-muted mb-4">— Forwarded This? —</div>
+    <h3 class="font-serif text-3xl sm:text-4xl text-paper-dark mb-3">
+      Get tomorrow's edition delivered.
+    </h3>
+    <p class="text-paper-ink/85 mb-6 max-w-md mx-auto">
+      One verified AI build per weekday. No news. No fluff. Just the prompt, the
+      steps, and the repo.
+    </p>
+
+    <form
+      method="POST"
+      action="/api/subscribe"
+      class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
+    >
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="you@yourdomain.com"
+        class="flex-1 bg-transparent border border-paper-rule/40 px-4 py-3 font-mono text-paper-dark placeholder:text-paper-muted/70 focus:outline-none focus:border-accent transition-colors"
+      />
+      <button
+        type="submit"
+        class="bg-paper-dark text-paper smallcaps px-6 py-3 hover:bg-accent hover:text-paper-dark transition-colors"
+      >
+        Subscribe →
+      </button>
+    </form>
+
+    <p class="mt-4 text-xs font-mono text-paper-muted">
+      Free. Weekday-only. Unsubscribe with one click.
+    </p>
+  </div>
+
+  <!-- Issue navigation -->
+  <div class="border-t border-paper-rule/30 bg-paper-dark text-paper">
+    <div class="mx-auto max-w-[760px] px-6 py-6 flex items-center justify-between gap-4 text-sm">
+      <div class="flex-1">
+        {
+          prevHref ? (
+            <a href={prevHref} class="group inline-flex items-center gap-2 hover:text-accent transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span class="smallcaps">Previous edition</span>
+            </a>
+          ) : (
+            <span class="opacity-30 smallcaps">— No earlier edition —</span>
+          )
+        }
+      </div>
+      <div class="font-mono text-xs text-paper/70 hidden sm:block">{dateStr}</div>
+      <div class="flex-1 text-right">
+        {
+          nextHref ? (
+            <a href={nextHref} class="group inline-flex items-center gap-2 hover:text-accent transition-colors">
+              <span class="smallcaps">Next edition</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          ) : (
+            <span class="opacity-30 smallcaps">— Latest edition —</span>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Colophon strip -->
+  <div class="mx-auto max-w-[760px] px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 smallcaps text-paper-muted text-[10px]">
+    <a href="/" class="hover:text-accent transition-colors">← Back to Front Page</a>
+    <span>Reproduced. Attributed. Shipped.</span>
+    <a href="/colophon" class="hover:text-accent transition-colors">Colophon</a>
+  </div>
+</footer>

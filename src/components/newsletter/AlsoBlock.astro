@@ -1,0 +1,42 @@
+---
+// "Also on the wire" — a 3-item digest of secondary stories.
+// Newspaper "in brief" convention; same as Evolving AI's "Also:" section.
+interface Item {
+  kicker: string;
+  title: string;
+  href: string;
+  blurb: string;
+  source?: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<section class="my-14 mx-auto max-w-[760px] px-6" data-reveal>
+  <div class="flex items-end justify-between mb-3">
+    <h2 class="font-serif text-3xl sm:text-4xl text-paper-dark">Also on the wire</h2>
+    <span class="smallcaps text-paper-muted text-[10px]">In Brief</span>
+  </div>
+  <div class="rule-thick mb-6"></div>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-8 column-divide">
+    {
+      items.map((it) => (
+        <li>
+          <a href={it.href} class="group block">
+            <div class="smallcaps text-accent-ink mb-2">{it.kicker}</div>
+            <h3 class="font-serif text-xl text-paper-dark leading-snug group-hover:underline underline-offset-4 decoration-2 decoration-accent">
+              {it.title}
+            </h3>
+            <p class="mt-2 text-sm text-paper-ink/80 leading-snug">{it.blurb}</p>
+            {it.source && (
+              <p class="mt-3 font-mono text-[11px] text-paper-muted">{it.source}</p>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

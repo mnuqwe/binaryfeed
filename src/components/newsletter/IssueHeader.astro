@@ -1,0 +1,62 @@
+---
+interface Props {
+  issueNumber: string;
+  date: Date;
+  readTime: string;
+  title: string;
+  subtitle?: string;
+}
+const { issueNumber, date, readTime, title, subtitle } = Astro.props;
+const dateStr = date.toLocaleDateString('en-US', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<header class="border-b-4 border-double border-paper-rule pt-10 pb-5">
+  <div class="mx-auto max-w-[760px] px-6">
+    <!-- Issue strip — the "envelope" of an email -->
+    <div class="flex items-baseline justify-between text-paper-muted mb-6">
+      <div class="smallcaps">Daily Edition · No. {issueNumber}</div>
+      <div class="smallcaps hidden sm:block">{dateStr}</div>
+      <div class="smallcaps">{readTime}</div>
+    </div>
+
+    <!-- Mini-masthead (smaller than homepage version) -->
+    <div class="text-center mb-8">
+      <a href="/" class="inline-block">
+        <h2
+          class="font-serif text-4xl sm:text-5xl text-paper-dark tracking-tight animate-slide-mast"
+          style="view-transition-name: masthead;"
+        >
+          Binary Feed
+        </h2>
+      </a>
+      <p class="mt-1 font-display smallcaps text-paper-muted text-[0.7rem]">
+        AI Builds You Can Actually Ship
+      </p>
+    </div>
+
+    <div
+      class="rule-thick origin-left animate-rule-draw"
+      style="animation-delay: 0.3s;"
+    ></div>
+
+    <!-- Issue headline -->
+    <div class="mt-8 text-center" data-reveal>
+      <div class="smallcaps text-paper-muted mb-3">In Today's Issue</div>
+      <h1 class="font-serif text-4xl sm:text-5xl text-paper-dark leading-[1.05] tracking-tight">
+        {title}
+      </h1>
+      {
+        subtitle && (
+          <p class="mt-4 font-serif italic text-xl text-paper-ink/80 max-w-[560px] mx-auto">
+            {subtitle}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</header>
