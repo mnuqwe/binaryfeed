@@ -1,19 +1,21 @@
 ---
-// Floating theme toggle — bottom-right, unobtrusive.
-// Uses two SVGs and toggles via document data-theme. State persists in localStorage.
-// The pre-paint inline script in BaseLayout handles initial sync to avoid FOUC.
+// Floating theme toggle — top-right, always visibly contrasting against page bg.
+// Background is inverted from page paper in both modes:
+//   light mode → bg-paper-dark (near-black) with cream icon
+//   dark mode  → bg-paper-dark (cream, since --paper-dark flips) with dark icon
+// Result: toggle is always the inverse of the page, so it can never blend in.
 ---
 
 <button
   type="button"
   id="theme-toggle"
-  class="fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-10 h-10 rounded-full border border-paper-rule/30 bg-paper text-paper-ink shadow-paper hover:bg-paper-edge focus:outline-none focus:ring-2 focus:ring-accent transition-colors print:hidden"
+  class="fixed top-4 right-4 sm:top-5 sm:right-5 z-[100] inline-flex items-center gap-2 w-auto h-10 px-3 rounded-full bg-paper-dark text-paper border border-paper-edge hover:bg-accent hover:text-paper-dark hover:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-paper transition-colors print:hidden shadow-md"
   aria-label="Toggle dark mode"
   data-theme-toggle
 >
   <!-- Sun (shown in dark mode) -->
   <svg
-    class="theme-icon theme-icon-sun w-5 h-5"
+    class="theme-icon theme-icon-sun w-4 h-4"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -28,7 +30,7 @@
   </svg>
   <!-- Moon (shown in light mode) -->
   <svg
-    class="theme-icon theme-icon-moon w-5 h-5"
+    class="theme-icon theme-icon-moon w-4 h-4"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -40,6 +42,8 @@
   >
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
   </svg>
+  <!-- Always-visible label so users know what the button does. Hidden on tiny phones. -->
+  <span class="theme-label smallcaps text-[11px] hidden sm:inline">Theme</span>
 </button>
 
 <style is:global>
@@ -60,8 +64,15 @@
 
     btn.addEventListener('click', () => {
       const root = document.documentElement;
-      const current = root.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
+      const explicit = root.getAttribute('data-theme');
+
+      // If user has no explicit choice yet, read the system preference so the
+      // first click actually flips (instead of just recording the current state).
+      const effective =
+        explicit ??
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      const next = effective === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try {
         localStorage.setItem('bf-theme', next);
