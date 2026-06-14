@@ -15,26 +15,26 @@ const dateStr = date.toLocaleDateString('en-US', {
 });
 ---
 
-<header class="border-b-4 border-double border-paper-rule pt-10 pb-5">
-  <div class="mx-auto max-w-[760px] px-6">
+<header class="border-b-4 border-double border-paper-rule pt-8 sm:pt-10 pb-5">
+  <div class="mx-auto max-w-[680px] px-5 sm:px-6">
     <!-- Issue strip — the "envelope" of an email -->
-    <div class="flex items-baseline justify-between text-paper-muted mb-6">
-      <div class="smallcaps">Daily Edition · No. {issueNumber}</div>
+    <div class="flex items-baseline justify-between gap-3 text-paper-muted mb-6">
+      <div class="smallcaps">No. {issueNumber}</div>
       <div class="smallcaps hidden sm:block">{dateStr}</div>
       <div class="smallcaps">{readTime}</div>
     </div>
 
-    <!-- Mini-masthead (smaller than homepage version) -->
-    <div class="text-center mb-8">
-      <a href="/" class="inline-block">
-        <h2
-          class="font-serif text-4xl sm:text-5xl text-paper-dark tracking-tight animate-slide-mast"
+    <!-- Mini-masthead — semantically a brand wordmark, not a heading -->
+    <div class="text-center mb-7 sm:mb-8">
+      <a href="/" class="inline-block group" aria-label="Binary Feed — back to home">
+        <span
+          class="block font-serif text-3xl sm:text-4xl md:text-5xl text-paper-dark tracking-tight animate-slide-mast group-hover:text-accent-ink transition-colors"
           style="view-transition-name: masthead;"
         >
           Binary Feed
-        </h2>
+        </span>
       </a>
-      <p class="mt-1 font-display smallcaps text-paper-muted text-[0.7rem]">
+      <p class="mt-1 font-display smallcaps text-paper-muted">
         AI Builds You Can Actually Ship
       </p>
     </div>
@@ -44,15 +44,15 @@ const dateStr = date.toLocaleDateString('en-US', {
       style="animation-delay: 0.3s;"
     ></div>
 
-    <!-- Issue headline -->
-    <div class="mt-8 text-center" data-reveal>
+    <!-- Issue headline — the document's primary h1 -->
+    <div class="mt-7 sm:mt-8 text-center" data-reveal>
       <div class="smallcaps text-paper-muted mb-3">In Today's Issue</div>
-      <h1 class="font-serif text-4xl sm:text-5xl text-paper-dark leading-[1.05] tracking-tight">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl text-paper-dark leading-[1.08] sm:leading-[1.05] tracking-tight">
         {title}
       </h1>
       {
         subtitle && (
-          <p class="mt-4 font-serif italic text-xl text-paper-ink/80 max-w-[560px] mx-auto">
+          <p class="mt-4 font-serif italic text-lg sm:text-xl text-paper-ink/80 max-w-[560px] mx-auto leading-snug">
             {subtitle}
           </p>
         )

@@ -30,15 +30,21 @@ body {
   background-size: 7px 7px, 11px 11px;
 }
 
-/* ----- Drop cap on hero leads (newspaper convention) ----- */
+/* ----- Drop cap on hero leads (newspaper convention) -----
+   Size scales down slightly on mobile so it doesn't dominate a 360px column. */
 .dropcap::first-letter {
   font-family: theme('fontFamily.serif');
   font-weight: 900;
-  font-size: 4.5em;
+  font-size: 3.8em;
   line-height: 0.85;
   float: left;
   padding: 0.05em 0.12em 0 0;
   color: var(--ink);
+}
+@media (min-width: 640px) {
+  .dropcap::first-letter {
+    font-size: 4.5em;
+  }
 }
 
 /* ----- Editorial rules ----- */
@@ -53,13 +59,27 @@ body {
   opacity: 0.45;
 }
 
-/* ----- Smallcaps utility ----- */
+/* ----- Smallcaps utility — sized for 12.8px floor (a11y readability) ----- */
 .smallcaps {
   font-family: theme('fontFamily.display');
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+
+/* ----- Screen-reader-only utility ----- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 /* ----- Column rules between editorial columns ----- */

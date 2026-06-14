@@ -61,10 +61,30 @@ const alsoItems = [
       title="A solo founder's twelve-minute meeting-to-Linear pipeline"
       byline="By the Editors · Sourced from r/ClaudeAI · Reproduced 09:42 UTC"
       reproduced={true}
-      cost="Free tier · $0 / month"
+      cost="Free tier · ~$0.04 / run"
       timeCost="12 min setup · 0 min / run"
       isLead={true}
     >
+      <!-- TL;DR — answers "what should I do?" before any prose -->
+      <ul class="not-prose mb-6 grid gap-2 text-base sm:text-[17px]">
+        <li class="flex gap-3">
+          <span class="smallcaps text-paper-dark min-w-[60px]">Tools</span>
+          <span>Granola (free) + Claude API (~$0.04 / run) + Linear</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="smallcaps text-paper-dark min-w-[60px]">Setup</span>
+          <span>12 minutes on a clean Mac. No paid tiers required.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="smallcaps text-paper-dark min-w-[60px]">Output</span>
+          <span>Filed Linear issue with title, owner, estimate, and acceptance criteria. No edits.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="smallcaps text-paper-dark min-w-[60px]">Move</span>
+          <span>The prompt is allowed to return <code class="font-mono text-sm">NO_ISSUE</code>. That's why it works.</span>
+        </li>
+      </ul>
+
       <p>
         The 23&#x2011;minute "what was decided in this meeting" tax is finally zero. A
         Reddit user with the handle <span class="font-mono text-accent-ink">u/sarahcodes</span>
@@ -74,18 +94,10 @@ const alsoItems = [
         owner, estimate, acceptance criteria&mdash;already filed in the right project.
       </p>
       <p>
-        We were skeptical. Most "I built X in 10 minutes" posts assume API keys you don't
-        have, paid tiers you've never authorized, and undocumented Chrome extensions. So we
-        ran it ourselves. Twelve minutes from <code>git clone</code> to a real Linear issue,
-        on a free Granola tier, written in the voice the team already uses. The prompt is
-        below. The repo is mirrored. The author has been credited and split fifty-fifty on
-        any tool affiliate revenue this build drives.
-      </p>
-      <p>
-        Why does the prompt work where dozens of "auto-summarize" tools fail? It refuses to
-        be agreeable. The instruction tells Claude to omit decisions that weren't actually
-        made&mdash;and to flag the moments where the meeting drifted into hypothetical. That
-        single constraint is what makes the output useful instead of decorative.
+        We were skeptical. Most "I built X in ten minutes" posts assume API keys you don't
+        have and paid tiers you've never authorized. So we ran it. Twelve minutes from
+        <code>git clone</code> to a real Linear issue, on a free Granola tier, in the voice
+        the team already uses.
       </p>
 
       <PromptBlock
@@ -108,12 +120,33 @@ TRANSCRIPT:
 ${'<paste meeting transcript here>'}`}
       />
 
+      <!-- Inline cost callout — surfaces the numbers as scannable stats -->
+      <dl class="not-prose my-6 grid grid-cols-3 gap-3 sm:gap-6 border-y border-paper-rule/30 py-4 text-center">
+        <div>
+          <dt class="smallcaps text-paper-muted mb-1">First run</dt>
+          <dd class="font-serif text-2xl text-paper-dark">$0.04</dd>
+        </div>
+        <div>
+          <dt class="smallcaps text-paper-muted mb-1">47-min review</dt>
+          <dd class="font-serif text-2xl text-paper-dark">$0.09</dd>
+        </div>
+        <div>
+          <dt class="smallcaps text-paper-muted mb-1">Edits required</dt>
+          <dd class="font-serif text-2xl text-paper-dark">0</dd>
+        </div>
+      </dl>
+
       <p>
-        We reproduced this on a fresh Mac, a fresh Granola install, and a Claude API key
-        with $5 of credits. The first run cost four cents. The second run, on a 47-minute
-        engineering review, cost nine. Both produced issues that landed in our Linear
-        without edits. Code is at
-        <a href="https://github.com/binary-feed/builds/tree/main/042-meeting-to-linear" class="underline underline-offset-4 decoration-accent decoration-2 hover:text-accent">github.com/binary-feed/builds/042</a>.
+        Why does the prompt work where dozens of auto-summarizers fail? It refuses to be
+        agreeable. The instruction tells Claude to omit decisions that weren't actually made,
+        and to log hypotheticals as <code>DRIFT</code> instead of inventing tickets to file
+        them under. That single constraint is what makes the output useful instead of
+        decorative. Code is at
+        <a
+          href="https://github.com/binary-feed/builds/tree/main/042-meeting-to-linear"
+          rel="noopener noreferrer"
+          class="underline underline-offset-4 decoration-accent decoration-2 hover:text-accent"
+        >github.com/binary-feed/builds/042</a>.
       </p>
     </StorySection>
 
@@ -126,32 +159,36 @@ ${'<paste meeting transcript here>'}`}
       href="https://try.lindy.ai/binaryfeed"
     />
 
-    <!-- Secondary story -->
+    <!-- Secondary story — converted to scannable "three moves" sidebar -->
     <StorySection
-      kicker="Why it works"
-      title="The constraint that makes summarizers useful"
-      byline="Editorial analysis · 2 min"
+      kicker="Three prompt moves worth stealing"
+      title="What makes this prompt different from every other summarizer."
+      byline="Editorial analysis · 1 min"
       reproduced={false}
     >
-      <p>
-        Most meeting-summarizer prompts fail in the same way: they reward agreeableness over
-        accuracy. A model that has been told to be helpful will, by default, find decisions
-        in conversations that didn't make any. <em>"The team aligned on..."</em> is the
-        most common phrase in bad summaries. It is also, almost always, untrue.
-      </p>
-      <p>
-        The Granola prompt above does one unusual thing: it tells Claude that a meeting can
-        produce <code>NO_ISSUE</code>. Most prompt authors are afraid of that&mdash;they
-        think it makes the output look broken. In practice, it's what makes it usable. A
-        team that ships ten meetings a week will produce six issues, not ten. Trying to
-        force ten teaches the model to invent.
-      </p>
-      <p>
-        The other prompt move worth stealing: the explicit handling of "drift." Most
-        meetings include a five-minute hypothetical that everyone forgets. Letting the
-        model log it as <code>DRIFT</code> rather than including it in the issue keeps the
-        ticket clean while preserving the team's pattern.
-      </p>
+      <ol class="not-prose space-y-5 list-none counter-reset-[move]">
+        <li class="flex gap-4">
+          <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">1.</span>
+          <div>
+            <h3 class="font-serif text-xl text-paper-dark mb-1">Allow <code class="font-mono text-base">NO_ISSUE</code> as an output.</h3>
+            <p class="text-paper-ink/90">Six issues from ten meetings is honest. Forcing ten teaches the model to invent decisions that weren't made.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">2.</span>
+          <div>
+            <h3 class="font-serif text-xl text-paper-dark mb-1">Log <code class="font-mono text-base">DRIFT</code> separately.</h3>
+            <p class="text-paper-ink/90">Hypothetical conversations get a one-line note instead of a fake ticket. The team's pattern is preserved; the queue stays clean.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="font-serif text-3xl text-accent-ink leading-none mt-0.5">3.</span>
+          <div>
+            <h3 class="font-serif text-xl text-paper-dark mb-1">Forbid "we discussed" filler.</h3>
+            <p class="text-paper-ink/90">One explicit rule eliminates the most common bad-summary tic. The output becomes a Linear issue, not an essay.</p>
+          </div>
+        </li>
+      </ol>
     </StorySection>
 
     <!-- Reader poll -->
@@ -168,7 +205,7 @@ ${'<paste meeting transcript here>'}`}
     <!-- Also block -->
     <AlsoBlock items={alsoItems} />
 
-    <!-- Second sponsor (rare in our format — most issues have one) -->
+    <!-- Second sponsor -->
     <SponsorBlock
       name="Granola"
       pretitle="Tool used in today's build"

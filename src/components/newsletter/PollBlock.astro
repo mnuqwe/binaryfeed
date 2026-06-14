@@ -6,18 +6,26 @@ interface Props {
 const { question, options } = Astro.props;
 ---
 
-<section class="my-14 mx-auto max-w-[760px] px-6" data-reveal>
-  <div class="border border-paper-rule/40 p-7 sm:p-9 bg-paper">
+<section
+  class="my-12 sm:my-14 mx-auto max-w-[680px] px-5 sm:px-6"
+  data-reveal
+  aria-labelledby="poll-question"
+>
+  <div class="border border-paper-rule/40 p-6 sm:p-9 bg-paper">
     <div class="smallcaps text-paper-muted mb-3">Reader Poll</div>
-    <h3 class="font-serif text-2xl sm:text-3xl text-paper-dark leading-snug mb-6">
+    <h3
+      id="poll-question"
+      class="font-serif text-2xl sm:text-3xl text-paper-dark leading-snug mb-6"
+    >
       {question}
     </h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-labelledby="poll-question">
       {
         options.map((opt) => (
           <button
             type="button"
-            class="text-left px-4 py-3 border border-paper-rule/30 font-mono text-sm hover:bg-paper-dark hover:text-paper hover:border-paper-dark transition-colors"
+            aria-pressed="false"
+            class="text-left px-4 py-3 border border-paper-rule/30 font-mono text-sm hover:bg-paper-dark hover:text-paper hover:border-paper-dark focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-paper transition-colors"
           >
             {opt}
           </button>

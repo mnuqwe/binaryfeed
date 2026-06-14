@@ -11,14 +11,14 @@ interface Props {
 const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false } = Astro.props;
 ---
 
-<section class="my-12 mx-auto max-w-[760px] px-6" data-reveal>
+<section class="my-10 sm:my-12 mx-auto max-w-[680px] px-5 sm:px-6" data-reveal>
   <!-- Editorial kicker -->
   <div class="flex items-baseline justify-between mb-3">
     <span class="smallcaps text-accent-ink">{kicker}</span>
     {
       reproduced && (
-        <span class="inline-flex items-center gap-1.5 smallcaps text-[10px] text-paper-muted">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent" />
+        <span class="inline-flex items-center gap-1.5 smallcaps text-paper-muted">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
           Reproduced
         </span>
       )
@@ -27,7 +27,7 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
 
   <h2
     class={`font-serif text-paper-dark leading-[1.1] tracking-tight ${
-      isLead ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'
+      isLead ? 'text-3xl sm:text-4xl md:text-5xl' : 'text-2xl sm:text-3xl md:text-4xl'
     }`}
   >
     {title}
@@ -37,27 +37,50 @@ const { kicker, title, byline, reproduced = true, cost, timeCost, isLead = false
     <p class="mt-3 text-sm font-mono text-paper-muted">{byline}</p>
   )}
 
+  <!-- Meta strip — surface the numbers BEFORE prose so skimmers see them above the fold -->
+  {
+    (cost || timeCost) && (
+      <dl class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-paper-muted">
+        {timeCost && (
+          <div class="inline-flex items-center gap-2">
+            <dt class="smallcaps text-paper-dark">Time</dt>
+            <dd>{timeCost}</dd>
+          </div>
+        )}
+        {cost && (
+          <div class="inline-flex items-center gap-2">
+            <dt class="smallcaps text-paper-dark">Cost</dt>
+            <dd>{cost}</dd>
+          </div>
+        )}
+      </dl>
+    )
+  }
+
   <div class="rule mt-5 mb-6"></div>
 
-  <!-- Body slot -->
-  <div class={`text-paper-ink leading-relaxed text-lg space-y-5 ${isLead ? 'dropcap' : ''}`}>
+  <!-- Body slot — base size on mobile, larger on tablet+.
+       Drop cap applies via the global .dropcap class on the FIRST <p> (page sets it). -->
+  <div class="story-body text-paper-ink leading-relaxed text-base sm:text-lg space-y-4 sm:space-y-5"
+       data-is-lead={isLead}>
     <slot />
   </div>
 
   {
-    (cost || timeCost) && (
-      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-paper-muted border-t border-paper-rule/20 pt-4">
-        {timeCost && (
-          <span class="inline-flex items-center gap-2">
-            <span class="smallcaps text-paper-dark">Time</span> {timeCost}
-          </span>
-        )}
-        {cost && (
-          <span class="inline-flex items-center gap-2">
-            <span class="smallcaps text-paper-dark">Cost</span> {cost}
-          </span>
-        )}
-      </div>
+    isLead && (
+      <style is:global>
+        {`@media (min-width: 640px) {
+            .story-body[data-is-lead='true'] > p:first-of-type::first-letter {
+              font-family: theme('fontFamily.serif');
+              font-weight: 900;
+              font-size: 4.5em;
+              line-height: 0.85;
+              float: left;
+              padding: 0.05em 0.12em 0 0;
+              color: var(--ink);
+            }
+          }`}
+      </style>
     )
   }
 </section>
