@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----- Editorial base ----- */
+:root {
+  color-scheme: light;
+  --paper: #f4f1ea;
+  --ink: #1a1a1a;
+  --rule: #1a1a1a;
+  --accent: #00d26a;
+  --accent-ink: #003d1f;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: theme('fontFamily.sans');
+  /* Subtle paper grain — pure CSS, no image needed */
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(0, 0, 0, 0.018) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.018) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+/* ----- Drop cap on hero leads (newspaper convention) ----- */
+.dropcap::first-letter {
+  font-family: theme('fontFamily.serif');
+  font-weight: 900;
+  font-size: 4.5em;
+  line-height: 0.85;
+  float: left;
+  padding: 0.05em 0.12em 0 0;
+  color: var(--ink);
+}
+
+/* ----- Editorial rules ----- */
+.rule {
+  border-top: 1px solid var(--rule);
+}
+.rule-thick {
+  border-top: 4px double var(--rule);
+}
+.rule-fine {
+  border-top: 1px solid var(--rule);
+  opacity: 0.45;
+}
+
+/* ----- Smallcaps utility ----- */
+.smallcaps {
+  font-family: theme('fontFamily.display');
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+/* ----- Column rules between editorial columns ----- */
+.column-divide {
+  column-rule: 1px solid var(--rule);
+  column-rule-style: solid;
+}
+
+/* ----- Reveal on scroll (lightweight, no JS lib) ----- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- View Transitions polish ----- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----- Selection ----- */
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ----- Print fidelity ----- */
+@media print {
+  body { background: white; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ----- Reduced motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

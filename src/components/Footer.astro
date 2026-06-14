@@ -1,0 +1,52 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-paper-rule/40 py-10 mt-2">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-8 text-sm">
+      <div>
+        <div class="smallcaps text-paper-muted mb-2">Read</div>
+        <ul class="space-y-1.5 font-mono">
+          <li><a href="/" class="hover:text-accent">Front page</a></li>
+          <li><a href="/builds" class="hover:text-accent">All builds</a></li>
+          <li><a href="/tools" class="hover:text-accent">By tool</a></li>
+          <li><a href="/prompts" class="hover:text-accent">Prompts</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="smallcaps text-paper-muted mb-2">About</div>
+        <ul class="space-y-1.5 font-mono">
+          <li><a href="/about" class="hover:text-accent">Our method</a></li>
+          <li><a href="/builders" class="hover:text-accent">Featured builders</a></li>
+          <li><a href="/sponsors" class="hover:text-accent">Sponsor a build</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="smallcaps text-paper-muted mb-2">Follow</div>
+        <ul class="space-y-1.5 font-mono">
+          <li><a href="https://instagram.com/binaryfeed" rel="me noopener" class="hover:text-accent">Instagram</a></li>
+          <li><a href="https://www.threads.net/@binaryfeed" rel="me noopener" class="hover:text-accent">Threads</a></li>
+          <li><a href="https://github.com/binary-feed" rel="me noopener" class="hover:text-accent">GitHub</a></li>
+          <li><a href="/rss.xml" class="hover:text-accent">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="smallcaps text-paper-muted mb-2">Misc</div>
+        <ul class="space-y-1.5 font-mono">
+          <li><a href="/colophon" class="hover:text-accent">Colophon</a></li>
+          <li><a href="/privacy" class="hover:text-accent">Privacy</a></li>
+          <li><a href="/terms" class="hover:text-accent">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule-fine my-8"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 smallcaps text-paper-muted">
+      <div>© {year} Binary Feed Press</div>
+      <div>Set in Playfair, Bodoni, Inter &amp; JetBrains Mono</div>
+      <div>Reproduced. Attributed. Shipped.</div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,100 @@
+---
+// Above-the-fold lead story — the "front page" hero
+---
+
+<section class="mx-auto max-w-[1200px] px-6 pt-10 pb-12">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
+    <!-- Lead column (8 / 12) -->
+    <article class="lg:col-span-8" data-reveal>
+      <div class="flex items-center gap-3 mb-5">
+        <span class="inline-block bg-accent text-paper-dark smallcaps px-2 py-1">
+          Today's Lead
+        </span>
+        <span class="smallcaps text-paper-muted">
+          Verified Build · No. 042
+        </span>
+      </div>
+
+      <h2 class="font-serif text-lede text-paper-dark mb-5">
+        How a solo founder built a meeting&#x2011;notes&#x2011;to&#x2011;Linear pipeline in 12 minutes&mdash;and why it works.
+      </h2>
+
+      <p class="mb-4 text-paper-muted text-sm font-mono">
+        By the Editors · Sourced from r/ClaudeAI · Reproduced 09:42 UTC
+      </p>
+
+      <p class="text-lg leading-relaxed text-paper-ink dropcap">
+        The 23&#x2011;minute "what was decided in this meeting" tax is now zero. A
+        Reddit user with the handle <span class="font-mono text-accent-ink">u/sarahcodes</span>
+        wired Granola into Claude with a single prompt&mdash;and posted the prompt, the steps,
+        and the output. We ran it ourselves on a clean machine. Twelve minutes from zero to
+        a working Linear issue, written in the voice your team already uses.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-4">
+        <a
+          href="/builds/042"
+          class="inline-flex items-center gap-2 bg-paper-dark text-paper px-5 py-3 smallcaps hover:bg-accent hover:text-paper-dark transition-colors"
+        >
+          Read the build
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a
+          href="https://github.com/binary-feed/builds/tree/main/042-meeting-to-linear"
+          class="smallcaps text-paper-ink hover:text-accent transition-colors underline-offset-4 hover:underline"
+        >
+          View repo →
+        </a>
+      </div>
+
+      <!-- Reproduction badge -->
+      <div class="mt-8 flex items-center gap-3 text-sm font-mono text-paper-muted">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          Reproduced
+        </span>
+        <span class="text-paper-edge">|</span>
+        <span>Time: 12 min setup, 0 min/run</span>
+        <span class="text-paper-edge">|</span>
+        <span>Cost: $0 (free tier)</span>
+      </div>
+    </article>
+
+    <!-- Vertical rule + secondary stack (4 / 12) -->
+    <aside class="lg:col-span-4 lg:border-l lg:border-paper-rule/40 lg:pl-8 space-y-8">
+      <div data-reveal>
+        <div class="smallcaps text-paper-muted mb-2">Also in This Issue</div>
+        <div class="rule mb-3"></div>
+        <ul class="space-y-5">
+          <li>
+            <a href="/builds/041" class="group block">
+              <div class="smallcaps text-accent-ink mb-1">Workflow</div>
+              <h3 class="font-serif text-2xl text-paper-dark leading-tight group-hover:underline underline-offset-4 decoration-2 decoration-accent">
+                Auto-tag Linear issues from Slack with one Claude prompt
+              </h3>
+              <p class="mt-1 text-sm text-paper-muted font-mono">5 min · MIT</p>
+            </a>
+          </li>
+          <li class="rule-fine pt-5">
+            <a href="/builds/040" class="group block">
+              <div class="smallcaps text-accent-ink mb-1">Code</div>
+              <h3 class="font-serif text-2xl text-paper-dark leading-tight group-hover:underline underline-offset-4 decoration-2 decoration-accent">
+                Daily standup summarizer with Claude Code Hooks
+              </h3>
+              <p class="mt-1 text-sm text-paper-muted font-mono">8 min · open source</p>
+            </a>
+          </li>
+          <li class="rule-fine pt-5">
+            <a href="/builds/039" class="group block">
+              <div class="smallcaps text-accent-ink mb-1">Prompt</div>
+              <h3 class="font-serif text-2xl text-paper-dark leading-tight group-hover:underline underline-offset-4 decoration-2 decoration-accent">
+                The prompt I use for every code review
+              </h3>
+              <p class="mt-1 text-sm text-paper-muted font-mono">2 min · author: @bensbites</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Masthead from '@components/Masthead.astro';
+import Ticker from '@components/Ticker.astro';
+import HeroLead from '@components/HeroLead.astro';
+import EditorsNote from '@components/EditorsNote.astro';
+import PinterestGrid from '@components/PinterestGrid.astro';
+import SubscribeBlock from '@components/SubscribeBlock.astro';
+import Footer from '@components/Footer.astro';
+---
+
+<BaseLayout
+  title="Binary Feed — A daily newspaper for AI builders."
+  description="Verified AI builds. Code, prompts, and workflows reproduced before published. One a day, weekdays only."
+>
+  <Masthead />
+  <Ticker />
+  <main>
+    <HeroLead />
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="rule-thick"></div>
+    </div>
+    <EditorsNote />
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="rule-thick"></div>
+    </div>
+    <PinterestGrid />
+    <SubscribeBlock />
+  </main>
+  <Footer />
+</BaseLayout>

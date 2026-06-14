@@ -1,0 +1,31 @@
+---
+// Endless newspaper-ticker. Mimics the wire-service ribbon at the top of a newspaper.
+const items = [
+  'NEW · Verified Build #003 · Auto-tag Linear issues from Slack',
+  'Reproduced · Today, 09:42 UTC',
+  'Sourced from r/ClaudeAI · Author: u/sarahcodes',
+  'Time cost: 12 min setup · 0 min / run',
+  'Free tier works · No paid API required',
+  'NEW · Verified Build #004 · Daily standup summarizer with Claude Code',
+  'Reproduced · Today, 11:08 UTC',
+  'Sourced from GitHub Trending · MIT license',
+];
+const doubled = [...items, ...items];
+---
+
+<div
+  class="overflow-hidden border-y border-paper-rule bg-paper-dark text-paper py-2"
+  role="region"
+  aria-label="Latest builds wire"
+>
+  <div class="flex animate-ticker whitespace-nowrap will-change-transform">
+    {
+      doubled.map((it) => (
+        <span class="mx-8 smallcaps text-paper">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent mr-3 align-middle animate-kicker-blink"></span>
+          {it}
+        </span>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,158 @@
+---
+// Pinterest-inspired masonry grid of build cards.
+// Each card animates in on viewport entry.
+const builds = [
+  {
+    n: '042',
+    cat: 'Workflow',
+    title: 'Meeting notes → Linear in 12 minutes',
+    excerpt: 'Granola + Claude + a single prompt. Tested on a clean machine.',
+    by: 'u/sarahcodes',
+    cost: 'Free tier',
+    height: 'aspect-[4/5]',
+    swatch: 'from-paper-dark to-[#1a3d2a]',
+  },
+  {
+    n: '041',
+    cat: 'Code',
+    title: 'Slack → Linear auto-tagging',
+    excerpt: 'One prompt classifies the message. One webhook routes it.',
+    by: '@modal-builders',
+    cost: '$0 / month',
+    height: 'aspect-[4/3]',
+    swatch: 'from-[#0a3d2a] to-paper-dark',
+  },
+  {
+    n: '040',
+    cat: 'Prompt',
+    title: 'The 9-line code-review prompt',
+    excerpt: 'No XML, no role-play. Just the constraint that makes it useful.',
+    by: '@bensbites',
+    cost: 'Free',
+    height: 'aspect-square',
+    swatch: 'from-paper-dark to-[#0a2a1a]',
+  },
+  {
+    n: '039',
+    cat: 'Workflow',
+    title: 'Daily standup, written by Claude',
+    excerpt: 'Reads yesterday\'s git log + Linear. Posts to Slack at 9am.',
+    by: '@thursday-engineering',
+    cost: '~$0.04 / day',
+    height: 'aspect-[3/4]',
+    swatch: 'from-[#1a3d2a] to-paper-dark',
+  },
+  {
+    n: '038',
+    cat: 'Code',
+    title: 'Auto-summarize a 60-min meeting',
+    excerpt: 'Whisper.cpp local + Claude. Output ships to Notion.',
+    by: 'r/LocalLLaMA',
+    cost: 'Local-only',
+    height: 'aspect-[4/5]',
+    swatch: 'from-paper-dark to-[#1a3d2a]',
+  },
+  {
+    n: '037',
+    cat: 'Prompt',
+    title: 'Turn a transcript into a PR description',
+    excerpt: 'The four lines that made the output useful instead of fluffy.',
+    by: '@cursor-tips',
+    cost: 'Free',
+    height: 'aspect-square',
+    swatch: 'from-[#0a3d2a] to-paper-dark',
+  },
+  {
+    n: '036',
+    cat: 'Workflow',
+    title: 'Local AI CRM with Postgres + Claude',
+    excerpt: 'No SaaS. No vector DB. Just SQL and a prompt template.',
+    by: '@indie-hackers',
+    cost: '$5 / month',
+    height: 'aspect-[3/4]',
+    swatch: 'from-paper-dark to-[#0a2a1a]',
+  },
+  {
+    n: '035',
+    cat: 'Code',
+    title: 'Replicate + Claude → social Reels',
+    excerpt: 'Vertical-video generator that runs on a laptop. Repo included.',
+    by: 'r/aiagents',
+    cost: '~$0.20 / Reel',
+    height: 'aspect-[4/3]',
+    swatch: 'from-[#1a3d2a] to-paper-dark',
+  },
+];
+---
+
+<section class="mx-auto max-w-[1300px] px-6 py-16">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <div class="smallcaps text-paper-muted mb-2">The Wire</div>
+      <h2 class="font-serif text-4xl sm:text-5xl text-paper-dark">
+        This week's verified builds.
+      </h2>
+    </div>
+    <a
+      href="/builds"
+      class="hidden sm:inline smallcaps text-paper-ink hover:text-accent transition-colors"
+    >
+      View archive →
+    </a>
+  </div>
+  <div class="rule-thick mb-10"></div>
+
+  <!-- Pinterest-style masonry via CSS columns -->
+  <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 [column-fill:_balance]">
+    {
+      builds.map((b, i) => (
+        <a
+          href={`/builds/${b.n}`}
+          class="group block mb-6 break-inside-avoid"
+          data-reveal
+          style={`transition-delay: ${Math.min(i * 60, 480)}ms`}
+        >
+          <article
+            class={`relative overflow-hidden border border-paper-rule/30 bg-paper-dark text-paper ${b.height}
+                    transition-all duration-500 ease-out
+                    group-hover:-translate-y-1 group-hover:shadow-[0_18px_60px_-18px_rgba(0,0,0,0.4)]`}
+          >
+            {/* Tonal background — newspaper photoblock */}
+            <div class={`absolute inset-0 bg-gradient-to-br ${b.swatch} opacity-95`}></div>
+
+            {/* Halftone-ish dot pattern */}
+            <div
+              class="absolute inset-0 opacity-[0.15] mix-blend-screen pointer-events-none"
+              style="background-image: radial-gradient(rgba(255,255,255,0.6) 0.7px, transparent 0.7px); background-size: 4px 4px;"
+            ></div>
+
+            {/* Card chrome */}
+            <div class="relative h-full p-5 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="smallcaps text-accent">{b.cat}</span>
+                <span class="font-mono text-xs text-paper/70">No. {b.n}</span>
+              </div>
+
+              <div class="mt-auto">
+                <h3 class="font-serif text-2xl leading-tight mb-2 transition-colors group-hover:text-accent">
+                  {b.title}
+                </h3>
+                <p class="text-sm text-paper/80 leading-snug mb-3">{b.excerpt}</p>
+                <div class="flex items-center justify-between text-xs font-mono text-paper/60">
+                  <span>{b.by}</span>
+                  <span>{b.cost}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Verification badge */}
+            <div class="absolute top-3 right-3 flex items-center gap-1.5 px-2 py-1 bg-accent/95 text-paper-dark smallcaps text-[10px]">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-paper-dark"></span>
+              Reproduced
+            </div>
+          </article>
+        </a>
+      ))
+    }
+  </div>
+</section>

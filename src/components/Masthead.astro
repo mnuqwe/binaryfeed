@@ -1,0 +1,62 @@
+---
+// Newspaper masthead — Editorial nameplate.
+// The visual anchor of the whole site.
+const today = new Date().toLocaleDateString('en-US', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const issueNo = Math.floor(
+  (Date.now() - new Date('2026-06-14').getTime()) / (1000 * 60 * 60 * 24),
+) + 1;
+---
+
+<header class="border-b-4 border-double border-paper-rule pt-8 pb-3 print:pt-2">
+  <!-- Issue strip -->
+  <div class="flex items-baseline justify-between mx-auto max-w-[1200px] px-6 text-paper-muted">
+    <div class="smallcaps">Vol. I · No. {issueNo}</div>
+    <div class="smallcaps hidden sm:block">{today}</div>
+    <div class="smallcaps">Edition · Daily</div>
+  </div>
+
+  <!-- Nameplate -->
+  <div class="mx-auto max-w-[1200px] px-6 mt-4">
+    <h1
+      class="font-serif text-masthead text-paper-dark animate-slide-mast text-center tracking-tight"
+      style="view-transition-name: masthead;"
+    >
+      Binary&nbsp;Feed
+    </h1>
+    <p class="mt-2 text-center font-display smallcaps text-paper-ink">
+      AI Builds You Can Actually Ship
+    </p>
+  </div>
+
+  <!-- Editorial rule + nav -->
+  <div class="mx-auto max-w-[1200px] px-6 mt-5">
+    <div
+      class="rule-thick origin-left animate-rule-draw"
+      style="animation-delay: 0.4s;"
+    ></div>
+    <nav
+      aria-label="Sections"
+      class="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 smallcaps text-paper-ink"
+    >
+      <a href="/" class="hover:text-accent transition-colors">Front Page</a>
+      <span aria-hidden="true" class="text-paper-edge">·</span>
+      <a href="/builds" class="hover:text-accent transition-colors">Builds</a>
+      <span aria-hidden="true" class="text-paper-edge">·</span>
+      <a href="/tools" class="hover:text-accent transition-colors">Tools</a>
+      <span aria-hidden="true" class="text-paper-edge">·</span>
+      <a href="/prompts" class="hover:text-accent transition-colors">Prompts</a>
+      <span aria-hidden="true" class="text-paper-edge">·</span>
+      <a href="/about" class="hover:text-accent transition-colors">About</a>
+      <span aria-hidden="true" class="text-paper-edge">·</span>
+      <a href="#subscribe" class="text-accent-ink hover:text-accent transition-colors">
+        Subscribe&nbsp;→
+      </a>
+    </nav>
+    <div class="rule-fine mt-2"></div>
+  </div>
+</header>

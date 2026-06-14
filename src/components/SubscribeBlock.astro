@@ -1,0 +1,42 @@
+---
+// Subscribe block — visually a classified ad
+---
+
+<section id="subscribe" class="bg-paper-dark text-paper py-20 mt-8">
+  <div class="mx-auto max-w-[900px] px-6 text-center" data-reveal>
+    <div class="smallcaps text-accent mb-4">— Classifieds —</div>
+
+    <h2 class="font-serif text-4xl sm:text-6xl leading-[1.05] mb-4">
+      Get one verified AI build in your inbox every weekday.
+    </h2>
+
+    <p class="text-paper/75 max-w-xl mx-auto mb-8">
+      No news. No opinions. No "wild" anything. Just the prompt, the steps, and the
+      repo &mdash; reproduced before it ships.
+    </p>
+
+    <form
+      method="POST"
+      action="/api/subscribe"
+      class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
+    >
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="you@yourdomain.com"
+        class="flex-1 bg-transparent border border-paper/40 px-4 py-3 font-mono text-paper placeholder:text-paper/40 focus:outline-none focus:border-accent transition-colors"
+      />
+      <button
+        type="submit"
+        class="bg-accent text-paper-dark smallcaps px-6 py-3 hover:bg-paper hover:text-paper-dark transition-colors"
+      >
+        Subscribe →
+      </button>
+    </form>
+
+    <p class="mt-6 text-xs font-mono text-paper/50">
+      Free, weekday-only, no daily spam. Unsubscribe with one click.
+    </p>
+  </div>
+</section>
