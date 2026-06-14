@@ -5,6 +5,7 @@
   "private": true,
   "description": "Binary Feed — AI builds you can ship. Editorial-modern site for verified AI builds.",
   "scripts": {
+    "predev": "rm -rf node_modules/.vite .astro",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",

@@ -1,0 +1,95 @@
+---
+// Floating Reader View ("FOCUS") toggle — sits to the LEFT of ThemeToggle.
+// User-facing word is FOCUS; internal attribute is data-view="reader"; storage
+// key is bf-view. The asymmetry is intentional — `reader` is a semantic CSS
+// hook, FOCUS is the affordance label.
+//
+// Pre-paint sync of `data-view` happens in BaseLayout.astro <head> (mirrors the
+// theme sync pattern), so this component only owns the click handler.
+---
+
+<button
+  type="button"
+  id="reader-view-toggle"
+  class="fixed top-4 right-[7rem] sm:top-5 sm:right-[8rem] z-[100] inline-flex items-center gap-2 w-auto h-10 px-3 rounded-full bg-paper-dark text-paper border border-paper-edge hover:bg-accent hover:text-paper-dark hover:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-paper transition-colors print:hidden shadow-md"
+  aria-label="Toggle reader view"
+  aria-pressed="false"
+  data-reader-toggle
+>
+  <!-- Open-book icon (shown when Reader View is OFF — affordance to enter focus) -->
+  <svg
+    class="reader-icon reader-icon-off w-4 h-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M2 4.5h7a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H2z" />
+    <path d="M22 4.5h-7a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H22z" />
+  </svg>
+  <!-- Filled-book icon (shown when Reader View is ON — affordance to exit) -->
+  <svg
+    class="reader-icon reader-icon-on w-4 h-4"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M2 4.5h7a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H2z" />
+    <path d="M22 4.5h-7a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H22z" />
+  </svg>
+  <!-- Visible label, hidden on tiny phones (matches ThemeToggle behavior). -->
+  <span class="reader-label smallcaps text-[11px] hidden sm:inline">Focus</span>
+  <!-- SR-only live region for state announcement -->
+  <span class="sr-only" data-reader-sr aria-live="polite">Reader view: off</span>
+</button>
+
+<script>
+  // Toggle handler — invoked on every page-load (incl. View Transitions).
+  const initReaderToggle = () => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-reader-toggle]');
+    if (!btn) return;
+    if ((btn as any).__bf_readerBound) return;
+    (btn as any).__bf_readerBound = true;
+
+    const root = document.documentElement;
+    const sr = btn.querySelector<HTMLElement>('[data-reader-sr]');
+
+    // Sync aria-pressed + SR text with the current attribute on (re)bind.
+    const sync = () => {
+      const on = root.getAttribute('data-view') === 'reader';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (sr) sr.textContent = on ? 'Reader view: on' : 'Reader view: off';
+    };
+    sync();
+
+    btn.addEventListener('click', () => {
+      const isOn = root.getAttribute('data-view') === 'reader';
+      if (isOn) {
+        root.removeAttribute('data-view');
+        try {
+          localStorage.removeItem('bf-view');
+        } catch {
+          /* localStorage may be disabled (private browsing); fail silently */
+        }
+      } else {
+        root.setAttribute('data-view', 'reader');
+        try {
+          localStorage.setItem('bf-view', 'reader');
+        } catch {
+          /* localStorage may be disabled (private browsing); fail silently */
+        }
+      }
+      sync();
+    });
+  };
+  document.addEventListener('astro:page-load', initReaderToggle);
+</script>

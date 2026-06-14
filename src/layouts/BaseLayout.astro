@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import ReaderViewToggle from '../components/ReaderViewToggle.astro';
 
 interface Props {
   title?: string;
@@ -27,6 +28,12 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
+    <!-- Tell the browser this page supports both light and dark schemes.
+         Prevents Chromium "force dark" / Auto Dark Theme from re-coloring
+         our editorial palette and breaks compatibility with our own
+         data-theme toggle. -->
+    <meta name="color-scheme" content="light dark" />
+
     <!-- Pre-paint theme sync. Runs synchronously BEFORE any styles or paint
          to avoid FOUC for users who chose dark mode on a previous visit. -->
     <script is:inline>
@@ -40,6 +47,17 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
           // via the @media block in global.css. Nothing to do.
         } catch (_) {
           /* localStorage blocked; fall back to prefers-color-scheme */
+        }
+        // Pre-paint Reader View ("FOCUS") sync. Same pattern as theme above —
+        // sets data-view on <html> before first paint so the user never sees a
+        // flash of unread-styled content if they toggled FOCUS on a prior visit.
+        try {
+          var v = localStorage.getItem('bf-view');
+          if (v === 'reader') {
+            document.documentElement.setAttribute('data-view', 'reader');
+          }
+        } catch (_) {
+          /* localStorage blocked; default view applies */
         }
       })();
     </script>
@@ -101,6 +119,7 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
   </head>
   <body class="min-h-screen antialiased">
     <slot />
+    <ReaderViewToggle />
     <ThemeToggle />
 
     <script>

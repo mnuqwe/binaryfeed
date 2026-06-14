@@ -207,3 +207,286 @@ code {
     --grain-alpha: 0.03;
   }
 }
+
+/* ----- Reader View — flat, focused, ET-style -----
+ *
+ * Naming note: the user-facing label is "FOCUS"; the internal CSS hook is
+ * [data-view="reader"] on <html>; the storage key is `bf-view`. The asymmetry
+ * is intentional — `reader` is a semantic CSS hook, FOCUS is the affordance
+ * word users see. Don't rename the attribute without updating BaseLayout's
+ * pre-paint script and ReaderViewToggle.astro together.
+ *
+ * All rules are additive and scoped to [data-view="reader"]. The @media print
+ * block at the bottom duplicates the same rules so print inherits Reader View
+ * even when the toggle is off. Print is rare enough that the duplication is
+ * cheaper than coupling it to JS or a class alias.
+ */
+
+/* Default toggle state (Reader View OFF): show the "enter focus" icon. */
+[data-reader-toggle] .reader-icon-on  { display: none; }
+[data-reader-toggle] .reader-icon-off { display: block; }
+/* Active toggle state (Reader View ON): swap to the "exit focus" icon. */
+[data-view="reader"] [data-reader-toggle] .reader-icon-on  { display: block; }
+[data-view="reader"] [data-reader-toggle] .reader-icon-off { display: none; }
+
+/* Strip paper-grain texture for a flat reading surface. */
+[data-view="reader"] body { background-image: none; }
+
+/* Lift remaining paper-dark prose to paper-ink — softer than near-black. */
+[data-view="reader"] main { color: rgb(var(--paper-ink)); }
+
+/* Remove drop cap from hero lead and Editor's Note opener — overrides both
+ * .dropcap rules at any breakpoint via `all: unset`. */
+[data-view="reader"] .dropcap::first-letter {
+  all: unset;
+  font: inherit;
+  color: inherit;
+  float: none;
+  padding: 0;
+}
+
+/* Soften headline weight 900 → 700 across masthead, lede, secondary. */
+[data-view="reader"] h1.font-serif,
+[data-view="reader"] h2.font-serif,
+[data-view="reader"] h3.font-serif {
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+
+/* Tailwind compiles `text-masthead` and `text-lede` with inline font-weight
+ * via the fontSize tuple (900 / 800). The plain h1 rule above loses
+ * specificity to those utility classes — `!important` is the cleanest fix
+ * scoped to the reader theming layer. */
+[data-view="reader"] .text-masthead {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+[data-view="reader"] .text-lede {
+  font-weight: 700 !important;
+  letter-spacing: -0.012em !important;
+}
+
+/* Slow reading rhythm: 1.625 → 1.7 across body paragraphs and lists. */
+[data-view="reader"] main p,
+[data-view="reader"] main li {
+  line-height: 1.7;
+}
+
+/* Tighten newsletter article column 680 → 640 (matches IssueHeader,
+ * StorySection, SponsorBlock wrappers). Tailwind's arbitrary-value class
+ * `max-w-[680px]` is escaped as `\[680px\]` in compiled CSS. */
+[data-view="reader"] .max-w-\[680px\] {
+  max-width: 640px;
+}
+
+/* Convert all kickers/deks/labels from Bodoni smallcaps → plain serif italic
+ * dek (ET style). Single-source-of-truth class — no per-call-site edits. */
+[data-view="reader"] .smallcaps {
+  font-family: theme('fontFamily.serif');
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95em;
+  color: rgb(var(--paper-soft));
+}
+
+/* Top-nav links must read upright — italics there feel wrong. */
+[data-view="reader"] header.border-double nav .smallcaps {
+  font-style: normal;
+}
+
+/* Filled pill stamps (e.g. accent "Today's Lead" badge, paper-dark stamps)
+ * keep their original Bodoni smallcaps — italic-on-pill regresses badly. */
+[data-view="reader"] .bg-accent.smallcaps,
+[data-view="reader"] .bg-paper-dark.smallcaps {
+  font-style: normal;
+  font-family: theme('fontFamily.display');
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: inherit;
+  font-size: 0.8rem;
+}
+
+/* Slightly tighten masthead nav since smallcaps→italic shifts visual mass. */
+[data-view="reader"] [aria-label="Sections"] {
+  gap: 1rem;
+}
+
+/* Hide Ticker — selector matches the role=region aria-label on Ticker.astro. */
+[data-view="reader"] [aria-label*="Latest builds wire"] {
+  display: none;
+}
+
+/* Hide Subscribe ribbon — id=subscribe is unique to SubscribeBlock. */
+[data-view="reader"] section#subscribe {
+  display: none;
+}
+
+/* Hide Pinterest masonry grid (homepage). The .columns-1.sm:columns-2 combo
+ * is unique to PinterestGrid; sm: prefix escapes to `sm\:`. */
+[data-view="reader"] body > main > section:has(.columns-1.sm\:columns-2) {
+  display: none;
+}
+
+/* Homepage-only hide of Editor's Note. Identifies homepage by absence of an
+ * <article class="newsletter-issue"> root. Newsletter pages keep Editor's
+ * Note but inherit the quieter italic-dek treatment from the .smallcaps
+ * override above. */
+[data-view="reader"]:not(:has(article.newsletter-issue))
+  section:has(> .grid.lg\:grid-cols-12 > header > .smallcaps:first-child) {
+  display: none;
+}
+
+/* EditorsNote uses `<em class="not-italic">` for an accent line. In Reader
+ * View the .not-italic shout is no longer needed — return to italic and
+ * tone the color. */
+[data-view="reader"] em.not-italic {
+  font-style: italic !important;
+  color: rgb(var(--paper-soft));
+}
+
+/* Quiet sponsor block: drop border, white card background, blur, chrome
+ * padding — but keep the block visible (monetization-critical). */
+[data-view="reader"] aside[aria-label^="Sponsored by"] > div {
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 1.5rem 0;
+}
+[data-view="reader"] aside[aria-label^="Sponsored by"] .rule-fine {
+  display: none;
+}
+/* Sponsor CTA → quiet underlined link rather than a dark filled button. */
+[data-view="reader"] aside[aria-label^="Sponsored by"] a {
+  background: transparent;
+  color: rgb(var(--accent-ink));
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Affiliate disclosure stays visible (legal) but visually shrinks. */
+[data-view="reader"] aside[aria-label^="Sponsored by"] p.font-mono {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+/* Dark-mode parity for sponsor quieting (bg-white/60 felt wrong on dark
+ * anyway — confirm it's gone). */
+[data-view="reader"][data-theme="dark"] aside[aria-label^="Sponsored by"] > div {
+  background: transparent;
+}
+
+/* Remove the green "live" dot from Reproduction badge in HeroLead — the
+ * word "Reproduced" alone carries the meaning. */
+[data-view="reader"] .font-mono.text-paper-muted span:first-child .inline-block.rounded-full {
+  display: none;
+}
+
+/* Soften vertical column rule between hero lead and "Also in This Issue". */
+[data-view="reader"] .border-paper-rule\/40 {
+  border-color: transparent;
+}
+
+/* Reveal animation already runs once; speed it up — focus mode = less drama. */
+[data-view="reader"] [data-reveal] {
+  transition-duration: 0.5s;
+}
+/* Kill all decorative chrome animations (ticker is hidden anyway; masthead
+ * slide / rule-draw / kicker blink would be noise here). */
+[data-view="reader"] .animate-slide-mast,
+[data-view="reader"] .animate-rule-draw,
+[data-view="reader"] .animate-kicker-blink,
+[data-view="reader"] .animate-ticker {
+  animation: none;
+}
+
+/* ----- Print parity -----
+ * Duplicate the [data-view="reader"] rules under @media print so a printed
+ * page reads as Reader View even when the user never engaged the toggle.
+ * Keep this block in sync with the [data-view="reader"] block above —
+ * tagged for future maintainers.
+ */
+@media print {
+  /* Force light paper for print regardless of dark mode. */
+  html { color-scheme: light !important; }
+
+  body { background-image: none; }
+  main { color: rgb(var(--paper-ink)); }
+
+  .dropcap::first-letter {
+    all: unset;
+    font: inherit;
+    color: inherit;
+    float: none;
+    padding: 0;
+  }
+
+  h1.font-serif,
+  h2.font-serif,
+  h3.font-serif {
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+  .text-masthead { font-weight: 700 !important; letter-spacing: -0.025em !important; }
+  .text-lede     { font-weight: 700 !important; letter-spacing: -0.012em !important; }
+
+  main p, main li { line-height: 1.7; }
+
+  .max-w-\[680px\] { max-width: 640px; }
+
+  .smallcaps {
+    font-family: theme('fontFamily.serif');
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.95em;
+    color: rgb(var(--paper-soft));
+  }
+  header.border-double nav .smallcaps { font-style: normal; }
+  .bg-accent.smallcaps,
+  .bg-paper-dark.smallcaps {
+    font-style: normal;
+    font-family: theme('fontFamily.display');
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: inherit;
+    font-size: 0.8rem;
+  }
+
+  [aria-label="Sections"] { gap: 1rem; }
+
+  [aria-label*="Latest builds wire"] { display: none; }
+  section#subscribe { display: none; }
+  body > main > section:has(.columns-1.sm\:columns-2) { display: none; }
+  :not(:has(article.newsletter-issue))
+    section:has(> .grid.lg\:grid-cols-12 > header > .smallcaps:first-child) {
+    display: none;
+  }
+
+  em.not-italic { font-style: italic !important; color: rgb(var(--paper-soft)); }
+
+  aside[aria-label^="Sponsored by"] > div {
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    padding: 1.5rem 0;
+  }
+  aside[aria-label^="Sponsored by"] .rule-fine { display: none; }
+  aside[aria-label^="Sponsored by"] a {
+    background: transparent;
+    color: rgb(var(--accent-ink));
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  aside[aria-label^="Sponsored by"] p.font-mono { font-size: 0.7rem; opacity: 0.75; }
+
+  .font-mono.text-paper-muted span:first-child .inline-block.rounded-full { display: none; }
+  .border-paper-rule\/40 { border-color: transparent; }
+
+  .animate-slide-mast,
+  .animate-rule-draw,
+  .animate-kicker-blink,
+  .animate-ticker { animation: none; }
+}
